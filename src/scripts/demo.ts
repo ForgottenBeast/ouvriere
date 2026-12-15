@@ -20,17 +20,27 @@ const initialise = () => {
   );
   const skip = root.querySelector<HTMLButtonElement>("[data-intro-skip]");
   const menu = root.querySelector<HTMLElement>("[data-demo-menu]");
-  const carte = root.querySelector<HTMLElement>("[data-demo-carte]");
-  const openCarte = root.querySelector<HTMLAnchorElement>("[data-open-carte]");
-  const closeCarte =
-    root.querySelector<HTMLAnchorElement>("[data-close-carte]");
+  const panels = Array.from(root.querySelectorAll<HTMLElement>("[data-panel]"));
+  const openers = Array.from(
+    root.querySelectorAll<HTMLAnchorElement>("[data-open-panel]")
+  );
+  const closers = Array.from(
+    root.querySelectorAll<HTMLAnchorElement>("[data-close-panel]")
+  );
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const connection = (
     navigator as Navigator & { connection?: NavigatorConnection }
   ).connection;
   const videoSourceURL = root.dataset.videoSrc || streamMp4Url;
   const variant = root.dataset.demoVariant || "v1";
-  const carteVideoURL = root.dataset.carteVideoSrc;
+  const isV12Plus = variant === "v12" || variant === "v13";
+  // Each panel may carry its own background video (switched under black).
+  const panelVideoURLs: Record<string, string | undefined> = {
+    carte: root.dataset.carteVideoSrc,
+    decouvrir: root.dataset.decouvrirVideoSrc,
+  };
+  const isPanelVideoURL = (url: string) =>
+    Object.values(panelVideoURLs).includes(url);
   const BLACK_FADE_MS = 1000;
   const VIDEO_LOOP_FADE_MS = 1000;
   const VIDEO_LOOP_PREROLL_MS = 1000;
@@ -188,12 +198,17 @@ const initialise = () => {
     else detachVideo();
   });
   initialiseAudio();
-  const setCarte = (open: boolean) => {
-    if (!carte) return;
-    if (open) setFinalState();
-    root.classList.toggle("is-carte-open", open);
-    if (open) carte.focus({ preventScroll: true });
-    else openCarte?.focus();
+  let openPanelName: string | undefined;
+  const setPanel = (name: string | undefined) => {
+    const previous = openPanelName;
+    const next = panels.find(panel => panel.dataset.panel === name);
+    if (name && !next) return;
+    if (next) setFinalState();
+    openPanelName = name;
+    panels.forEach(panel => panel.classList.toggle("is-open", panel === next));
+    root.classList.toggle("is-carte-open", Boolean(next));
+    if (next) next.focus({ preventScroll: true });
+    else openers.find(opener => opener.dataset.openPanel === previous)?.focus();
   };
 
   let transitionInFlight = false;
@@ -354,7 +369,7 @@ const initialise = () => {
     activeVideo = video;
     root.classList.remove("is-loop-secondary-active");
     loopFadeEnabled =
-      variant === "v12" && sourceURL === carteVideoURL && Boolean(loopVideo);
+      isV12Plus && isPanelVideoURL(sourceURL) && Boolean(loopVideo);
     video.loop = !loopFadeEnabled;
     if (loopVideo) loopVideo.loop = false;
   };
@@ -464,23 +479,32 @@ const initialise = () => {
   const restoreOriginalAndFade = () => {
     switchVideoUnderBlack(videoSourceURL);
   };
-  openCarte?.addEventListener("click", event => {
-    event.preventDefault();
-    setCarte(true);
-    if (variant === "v12" && carteVideoURL)
-      switchVideoUnderBlack(carteVideoURL);
-  });
-  closeCarte?.addEventListener("click", event => {
-    event.preventDefault();
-    setCarte(false);
-    if (variant === "v12") restoreOriginalAndFade();
-  });
-  carte?.addEventListener("keydown", event => {
-    if (event.key === "Escape") {
-      setCarte(false);
-      if (variant === "v12") restoreOriginalAndFade();
-    }
-  });
+  const closePanel = () => {
+    const closing = openPanelName;
+    setPanel(undefined);
+    if (isV12Plus && closing && panelVideoURLs[closing])
+      restoreOriginalAndFade();
+  };
+  openers.forEach(opener =>
+    opener.addEventListener("click", event => {
+      event.preventDefault();
+      const name = opener.dataset.openPanel;
+      setPanel(name);
+      const panelVideoURL = name ? panelVideoURLs[name] : undefined;
+      if (isV12Plus && panelVideoURL) switchVideoUnderBlack(panelVideoURL);
+    })
+  );
+  closers.forEach(closer =>
+    closer.addEventListener("click", event => {
+      event.preventDefault();
+      closePanel();
+    })
+  );
+  panels.forEach(panel =>
+    panel.addEventListener("keydown", event => {
+      if (event.key === "Escape") closePanel();
+    })
+  );
   skip?.addEventListener("click", () => setFinalState(true));
   toggle?.addEventListener("click", () => {
     if (!activeVideo) return;
