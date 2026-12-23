@@ -273,8 +273,20 @@ const timelineStyle = `--title-in-start:${titleInStart}ms;--title-in-duration:${
               <span>
                 <a
                   class="menu-link"
-                  href="#reserver"
-                  data-open-panel="reserver"
+                  href={bookingTableURL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {item.label}
+                </a>
+              </span>
+            ) : hasPanels && item.label === "Offrir" ? (
+              <span>
+                <a
+                  class="menu-link"
+                  href={bookingGiftURL}
+                  target="_blank"
+                  rel="noopener noreferrer"
                 >
                   {item.label}
                 </a>
