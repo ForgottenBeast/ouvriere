@@ -33,7 +33,12 @@ const initialise = () => {
   ).connection;
   const videoSourceURL = root.dataset.videoSrc || streamMp4Url;
   const variant = root.dataset.demoVariant || "v1";
-  const isV12Plus = variant === "v12" || variant === "v13";
+  const isV12Plus =
+    variant === "v12" ||
+    variant === "v13" ||
+    variant === "v14a" ||
+    variant === "v14b" ||
+    variant === "v14c";
   // Each panel may carry its own background video (switched under black).
   const panelVideoURLs: Record<string, string | undefined> = {
     carte: root.dataset.carteVideoSrc,

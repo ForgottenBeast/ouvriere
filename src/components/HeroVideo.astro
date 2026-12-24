@@ -12,7 +12,8 @@ interface Props {
 
 const { posterURL, posterImage, variant = "v1" } = Astro.props;
 const variantConfig = LANDING_VARIANTS[variant];
-const isV12Plus = variant === "v12" || variant === "v13";
+const isV14 = variant === "v14a" || variant === "v14b" || variant === "v14c";
+const isV12Plus = variant === "v12" || variant === "v13" || isV14;
 const webmasterLine =
   "Zenchef - 63 avenue de Villiers 75017 Paris – webmaster{at}zenchef.com";
 const [titleInStart, titleInEnd] = variantConfig.timeline.titleIn;
@@ -120,27 +121,46 @@ const decouvrirVideoURL =
   "decouvrirStreamMp4Url" in variantConfig
     ? variantConfig.decouvrirStreamMp4Url
     : undefined;
-const hasPanels = variant === "v13";
+const hasPanels = variant === "v13" || isV14;
+// Paragraph breaks fall on sentence boundaries of the source text; v13 joins
+// them back into one paragraph per section, v14 renders them separately.
 const decouvrirSections = [
   {
     title: "Restaurant Gastronomique",
-    text: "Aux portes de Poitiers et seulement 5 minutes du Futuroscope, notre table recommandée au Guide Michelin depuis 2021, 1 Toque au Guide Gault & Millau depuis 5 années consécutives , vous accueille dans un cadre intimiste et raffiné, ou chaque détail est pensé pour sublimer votre expérience gastronomique.",
+    paragraphs: [
+      "Aux portes de Poitiers et seulement 5 minutes du Futuroscope, notre table recommandée au Guide Michelin depuis 2021, 1 Toque au Guide Gault & Millau depuis 5 années consécutives , vous accueille dans un cadre intimiste et raffiné, ou chaque détail est pensé pour sublimer votre expérience gastronomique.",
+    ],
   },
   {
     title: "Une Identité Marine & Végétale",
-    text: "Il y a dans chaque service, le souvenir d'une marée. La mer est une mémoire intime, un paysage intérieur qui guide chaque geste, chaque choix, chaque silence en cuisine. Le matin, tout commence par l'arrivage. Les poissons encore nacrés, les crustacés vivants, porteurs de sel et de vent. Nous les observons, les touchons, les écoutons presque. Puis vient le dialogue avec la terre, les légumes issus de l'agricuture biologique, cultivés avec patience, apportent textures, profondeur et saisons. Le menu ne s'écrit jamais à l'avance, il se dessine au fil des heures, comme une ligne d'horizon qui se transforme. Une cuisson ajustée au degré près, une sauce réduite jusqu'à l'essentiel, un équilibre fragile entre puissance iodée et douceur végétale. Rien n'est figé, chaque assiette est une décision du jour. Cette liberté, qui fait battre le coeur de notre cuisine, demande une attention totale. C'est pourquoi nous ne pouvons adapter nos menus aux préférences ou restrictions alimentaires individuelles et ne proposons pas de menu enfant. Si vous présentez une allergie ou une intolérance, nous vous remercions de nous contacter avant toute réservation afin d'en vérifier la faisabilité.",
+    paragraphs: [
+      "Il y a dans chaque service, le souvenir d'une marée. La mer est une mémoire intime, un paysage intérieur qui guide chaque geste, chaque choix, chaque silence en cuisine.",
+      "Le matin, tout commence par l'arrivage. Les poissons encore nacrés, les crustacés vivants, porteurs de sel et de vent. Nous les observons, les touchons, les écoutons presque.",
+      "Puis vient le dialogue avec la terre, les légumes issus de l'agricuture biologique, cultivés avec patience, apportent textures, profondeur et saisons.",
+      "Le menu ne s'écrit jamais à l'avance, il se dessine au fil des heures, comme une ligne d'horizon qui se transforme. Une cuisson ajustée au degré près, une sauce réduite jusqu'à l'essentiel, un équilibre fragile entre puissance iodée et douceur végétale. Rien n'est figé, chaque assiette est une décision du jour.",
+      "Cette liberté, qui fait battre le coeur de notre cuisine, demande une attention totale. C'est pourquoi nous ne pouvons adapter nos menus aux préférences ou restrictions alimentaires individuelles et ne proposons pas de menu enfant.",
+      "Si vous présentez une allergie ou une intolérance, nous vous remercions de nous contacter avant toute réservation afin d'en vérifier la faisabilité.",
+    ],
   },
   {
     title: "Une Traversée à bord",
-    text: "Venir chez L'Ouvrière, ce n'est pas choisir des plats, c'est accepter un récit, un rythme, une montée en intensité, un souffle. Nos réservations ouvrent par périodes de trois mois afin de préserver cette exigence et d'offrir à chacun la possibilité de vivre cette expérience. Si la date souhaitée est complète, inscrivez-vous sur notre liste d'attente. Comme la mer qui se retire avant de revenir, une table peut toujours se libérer et nous vous contacterons alors pour remonter à bord.",
+    paragraphs: [
+      "Venir chez L'Ouvrière, ce n'est pas choisir des plats, c'est accepter un récit, un rythme, une montée en intensité, un souffle.",
+      "Nos réservations ouvrent par périodes de trois mois afin de préserver cette exigence et d'offrir à chacun la possibilité de vivre cette expérience.",
+      "Si la date souhaitée est complète, inscrivez-vous sur notre liste d'attente. Comme la mer qui se retire avant de revenir, une table peut toujours se libérer et nous vous contacterons alors pour remonter à bord.",
+    ],
   },
   {
     title: "Informations complémentaires avant l'embarquement",
-    text: "Tenue correct exigée et discrétion. Par respect pour la sérénité de l'expérience et l'attention portée à chaque détail, les animaux ne sont pas admis au sein de l'établissement, à l'exception des chiens d'assistance accompagnant les personnes malvoyantes. Nous serons heureux de vous accueillir pour partager cette traversée, écrite chaque jour au rythme de la mer et du travail de tout notre équipage.",
+    paragraphs: [
+      "Tenue correct exigée et discrétion.",
+      "Par respect pour la sérénité de l'expérience et l'attention portée à chaque détail, les animaux ne sont pas admis au sein de l'établissement, à l'exception des chiens d'assistance accompagnant les personnes malvoyantes.",
+      "Nous serons heureux de vous accueillir pour partager cette traversée, écrite chaque jour au rythme de la mer et du travail de tout notre équipage.",
+    ],
   },
   {
     title: "Notre équipage",
-    text: "Ludovic - Kelly - Flavie - Noam - Théo - Lambert",
+    paragraphs: ["Ludovic - Kelly - Flavie - Noam - Théo - Lambert"],
   },
 ] as const;
 const decouvrirNotices = [
@@ -175,6 +195,9 @@ const timelineStyle = `--title-in-start:${titleInStart}ms;--title-in-duration:${
         isV12Plus,
       "font-marcellus": variant === "v9c",
       "font-pinyon-script": variant === "v9d",
+      "decouvrir-a": variant === "v14a",
+      "decouvrir-b": variant === "v14b",
+      "decouvrir-c": variant === "v14c",
     },
   ]}
   data-demo-root
@@ -477,7 +500,13 @@ const timelineStyle = `--title-in-start:${titleInStart}ms;--title-in-duration:${
           {decouvrirSections.map((section, index) => (
             <div class="carte-block" style={carteStyle(index + 1)}>
               <h2>{section.title}</h2>
-              <p class="panel-text">{section.text}</p>
+              {isV14 ? (
+                section.paragraphs.map(paragraph => (
+                  <p class="panel-text">{paragraph}</p>
+                ))
+              ) : (
+                <p class="panel-text">{section.paragraphs.join(" ")}</p>
+              )}
             </div>
           ))}
           <div
@@ -578,7 +607,9 @@ const timelineStyle = `--title-in-start:${titleInStart}ms;--title-in-duration:${
     </p>
     <h3>3/ Webmaster</h3>
     <p>{webmasterLine}</p>
-    <p class="media-credit">Visuel : Pexels.</p>
+    <p class="media-credit">
+      {isV14 ? "Visuels : Pexels, Mixkit." : "Visuel : Pexels."}
+    </p>
   </aside>
 </main>
 
@@ -1070,6 +1101,96 @@ const timelineStyle = `--title-in-start:${titleInStart}ms;--title-in-duration:${
   }
   .panel-decouvrir .carte-block h2 {
     font-size: clamp(1.2rem, 2.4vw, 1.6rem);
+  }
+  /* v14 typography proposals for the Découvrir panel. Each keeps the source
+     text verbatim; only paragraphing, font, measure and leading change. */
+  .decouvrir-a .panel-decouvrir,
+  .decouvrir-b .panel-decouvrir,
+  .decouvrir-c .panel-decouvrir {
+    text-shadow: 0 1px 14px rgba(0, 0, 0, 0.55);
+  }
+  /* v14a: EB Garamond body, airy centred column, hairline between sections. */
+  .decouvrir-a .panel-decouvrir .carte-inner {
+    width: min(100%, 34rem);
+  }
+  .decouvrir-a .panel-decouvrir .carte-block {
+    margin-top: clamp(2.2rem, 7vh, 4rem);
+  }
+  .decouvrir-a .panel-decouvrir .carte-block h2 {
+    margin-bottom: 1.1rem;
+    font-size: clamp(1.35rem, 2.6vw, 1.75rem);
+    letter-spacing: 0.02em;
+  }
+  .decouvrir-a .panel-decouvrir .carte-block h2::before {
+    content: "";
+    display: block;
+    width: 2.5rem;
+    height: 1px;
+    margin: 0 auto 1.4rem;
+    background: rgba(255, 255, 255, 0.6);
+  }
+  .decouvrir-a .panel-decouvrir .panel-text {
+    margin: 0 0 1.05em;
+    font-family: "EB Garamond", Georgia, serif;
+    font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+    line-height: 1.85;
+  }
+  /* v14b: Cormorant body set larger, left-aligned editorial column, italic
+     lead paragraph and italic Bodoni section titles. */
+  .decouvrir-b .panel-decouvrir .carte-inner {
+    width: min(100%, 32rem);
+  }
+  .decouvrir-b .panel-decouvrir .carte-block {
+    margin-top: clamp(2rem, 6vh, 3.5rem);
+    text-align: left;
+  }
+  .decouvrir-b .panel-decouvrir .carte-block h2 {
+    margin-bottom: 0.9rem;
+    font-style: italic;
+    font-size: clamp(1.4rem, 2.8vw, 1.85rem);
+  }
+  .decouvrir-b .panel-decouvrir .panel-text {
+    margin: 0 0 0.9em;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(1.15rem, 1.8vw, 1.32rem);
+    font-weight: 500;
+    line-height: 1.7;
+    /* Ragged right, no hyphens: hyphens: auto split one word in three lines
+       at this measure. */
+  }
+  .decouvrir-b .panel-decouvrir .carte-block h2 + .panel-text {
+    font-style: italic;
+    font-size: clamp(1.25rem, 2vw, 1.45rem);
+  }
+  /* v14c: small tracked capitals for titles, Marcellus body with very open
+     leading, a wave ornament between sections. */
+  .decouvrir-c .panel-decouvrir .carte-inner {
+    width: min(100%, 31rem);
+  }
+  .decouvrir-c .panel-decouvrir .carte-block {
+    margin-top: clamp(2.4rem, 7vh, 4.2rem);
+  }
+  .decouvrir-c .panel-decouvrir .carte-block + .carte-block::before {
+    content: "~";
+    display: block;
+    margin-bottom: clamp(1.6rem, 5vh, 2.8rem);
+    font-size: 1.6rem;
+    line-height: 1;
+    opacity: 0.7;
+  }
+  .decouvrir-c .panel-decouvrir .carte-block h2 {
+    margin-bottom: 1.2rem;
+    font-size: clamp(0.85rem, 1.3vw, 0.98rem);
+    letter-spacing: 0.24em;
+    line-height: 1.6;
+    text-transform: uppercase;
+  }
+  .decouvrir-c .panel-decouvrir .panel-text {
+    margin: 0 0 1.2em;
+    font-family: "Marcellus", Georgia, serif;
+    font-size: clamp(0.98rem, 1.45vw, 1.08rem);
+    line-height: 1.95;
+    letter-spacing: 0.01em;
   }
   /* Réserver: the title sits high on the page, the two choices side by side. */
   .panel-reserver .carte-inner {

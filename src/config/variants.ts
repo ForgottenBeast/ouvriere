@@ -56,7 +56,10 @@ export type LandingVariant =
   | "v10"
   | "v11"
   | "v12"
-  | "v13";
+  | "v13"
+  | "v14a"
+  | "v14b"
+  | "v14c";
 
 export const LANDING_VARIANTS = {
   v1: {
@@ -269,6 +272,60 @@ export const LANDING_VARIANTS = {
       "https://customer-spsh21dx72idjxm3.cloudflarestream.com/9f1cb85817b73966e4732bee3e14edcc/downloads/default.mp4",
     carteStreamMp4Url:
       "https://videos.pexels.com/video-files/30474577/13058534_1080_1920_60fps.mp4",
+    audioSrc: "musique",
+  },
+  v14a: {
+    id: "v14a",
+    title: "L'Ouvriere — v14a",
+    timeline: v7Timeline,
+    windRoseIn: [6190, 6990],
+    menuItems: v7MenuItems,
+    mediaMode: "single",
+    poster: "ocean-v5",
+    backgroundBlurPx: 0,
+    streamMp4Url:
+      "https://customer-spsh21dx72idjxm3.cloudflarestream.com/9f1cb85817b73966e4732bee3e14edcc/downloads/default.mp4",
+    carteStreamMp4Url:
+      "https://videos.pexels.com/video-files/30474577/13058534_1080_1920_60fps.mp4",
+    // Mixkit #44372 "Sea water texture waving" (Mixkit free licence).
+    decouvrirStreamMp4Url:
+      "https://assets.mixkit.co/videos/44372/44372-720.mp4",
+    audioSrc: "musique",
+  },
+  v14b: {
+    id: "v14b",
+    title: "L'Ouvriere — v14b",
+    timeline: v7Timeline,
+    windRoseIn: [6190, 6990],
+    menuItems: v7MenuItems,
+    mediaMode: "single",
+    poster: "ocean-v5",
+    backgroundBlurPx: 0,
+    streamMp4Url:
+      "https://customer-spsh21dx72idjxm3.cloudflarestream.com/9f1cb85817b73966e4732bee3e14edcc/downloads/default.mp4",
+    carteStreamMp4Url:
+      "https://videos.pexels.com/video-files/30474577/13058534_1080_1920_60fps.mp4",
+    // Mixkit #44372 "Sea water texture waving" (Mixkit free licence).
+    decouvrirStreamMp4Url:
+      "https://assets.mixkit.co/videos/44372/44372-720.mp4",
+    audioSrc: "musique",
+  },
+  v14c: {
+    id: "v14c",
+    title: "L'Ouvriere — v14c",
+    timeline: v7Timeline,
+    windRoseIn: [6190, 6990],
+    menuItems: v7MenuItems,
+    mediaMode: "single",
+    poster: "ocean-v5",
+    backgroundBlurPx: 0,
+    streamMp4Url:
+      "https://customer-spsh21dx72idjxm3.cloudflarestream.com/9f1cb85817b73966e4732bee3e14edcc/downloads/default.mp4",
+    carteStreamMp4Url:
+      "https://videos.pexels.com/video-files/30474577/13058534_1080_1920_60fps.mp4",
+    // Mixkit #44372 "Sea water texture waving" (Mixkit free licence).
+    decouvrirStreamMp4Url:
+      "https://assets.mixkit.co/videos/44372/44372-720.mp4",
     audioSrc: "musique",
   },
 } as const;
